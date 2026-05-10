@@ -37,36 +37,6 @@
       background: var(--cream);
       color: var(--text);
       font-weight: 300;
-      cursor: none;
-    }
-
-    /* Custom cursor */
-    .cursor {
-      width: 10px;
-      height: 10px;
-      background: var(--latte);
-      border-radius: 50%;
-      position: fixed;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.15s ease;
-      mix-blend-mode: multiply;
-    }
-
-    .cursor-ring {
-      width: 32px;
-      height: 32px;
-      border: 1px solid var(--rose);
-      border-radius: 50%;
-      position: fixed;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      z-index: 9998;
-      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      mix-blend-mode: multiply;
     }
 
     /* Nav */
@@ -230,7 +200,7 @@
       font-size: 0.78rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      cursor: none;
+
       transition: background 0.3s, transform 0.2s;
       border-radius: 2px;
     }
@@ -247,7 +217,7 @@
       font-size: 0.78rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      cursor: none;
+
       text-decoration: underline;
       text-underline-offset: 4px;
       font-family: 'Jost', sans-serif;
@@ -388,9 +358,7 @@
       gap: 1.5rem;
     }
 
-    .product-card {
-      cursor: none;
-    }
+    .product-card {}
 
     .product-img {
       aspect-ratio: 3/4;
@@ -435,7 +403,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       font-family: 'Jost', sans-serif;
-      cursor: none;
+
       color: var(--espresso);
       border-radius: 2px;
       transform: translateY(8px);
@@ -584,7 +552,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
-      cursor: none;
+
       border-radius: 100px;
       transition: all 0.2s;
     }
@@ -643,7 +611,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 1.5rem 0;
-      cursor: none;
+
       font-size: 0.95rem;
       color: var(--espresso);
       font-weight: 400;
@@ -848,7 +816,7 @@
       font-size: 0.78rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      cursor: none;
+
       border-radius: 2px;
       white-space: nowrap;
       transition: background 0.3s, transform 0.2s;
@@ -990,9 +958,9 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(253, 246, 242, 0.97);
+      background: rgba(253, 246, 242, 0.98);
       backdrop-filter: blur(16px);
-      z-index: 150;
+      z-index: 200;
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -1027,6 +995,22 @@
       padding: 0.8rem 2rem;
       border-radius: 100px;
       margin-top: 1rem;
+    }
+
+    .drawer-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--espresso);
+      line-height: 1;
+      cursor: pointer;
+      padding: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* ── TABLET (max 1024px) ── */
@@ -1080,14 +1064,6 @@
 
     /* ── MOBILE (max 768px) ── */
     @media (max-width: 768px) {
-      body {
-        cursor: auto;
-      }
-
-      .cursor,
-      .cursor-ring {
-        display: none;
-      }
 
       nav {
         padding: 1rem 1.5rem;
@@ -1285,8 +1261,6 @@
 
 <body>
 
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
 
   <!-- NAV -->
   <nav>
@@ -1305,11 +1279,12 @@
 
   <!-- MOBILE DRAWER -->
   <div class="nav-drawer" id="navDrawer">
-    <a href="#" onclick="showPage('home');toggleDrawer()">Home</a>
-    <a href="#" onclick="showPage('products');toggleDrawer()">Products</a>
-    <a href="#" onclick="showPage('faqs');toggleDrawer()">FAQs</a>
-    <a href="#" onclick="showPage('about');toggleDrawer()">About Us</a>
-    <a href="https://shopee.com.my" target="_blank" class="drawer-shopee" onclick="toggleDrawer()">Shop on Shopee →</a>
+    <button class="drawer-close" onclick="closeDrawer()" aria-label="Close menu">✕</button>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('products')">Products</a>
+    <a href="#" onclick="showPage('faqs')">FAQs</a>
+    <a href="#" onclick="showPage('about')">About Us</a>
+    <a href="https://shopee.com.my" target="_blank" class="drawer-shopee">Shop on Shopee →</a>
   </div>
 
   <!-- ══════════ HOME ══════════ -->
@@ -1712,23 +1687,26 @@
   </div>
 
   <script>
-    // Custom cursor (desktop only)
-    const cursor = document.getElementById('cursor');
-    const ring = document.getElementById('cursorRing');
-    if (window.matchMedia('(pointer: fine)').matches) {
-      document.addEventListener('mousemove', e => {
-        cursor.style.transform = `translate(${e.clientX - 5}px, ${e.clientY - 5}px)`;
-        ring.style.transform = `translate(${e.clientX - 16}px, ${e.clientY - 16}px)`;
-      });
-    }
-
     // Mobile drawer
     function toggleDrawer() {
       const drawer = document.getElementById('navDrawer');
       const burger = document.getElementById('hamburger');
-      drawer.classList.toggle('open');
-      burger.classList.toggle('open');
-      document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+      const isOpen = drawer.classList.contains('open');
+      if (isOpen) {
+        closeDrawer();
+      } else {
+        drawer.classList.add('open');
+        burger.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeDrawer() {
+      const drawer = document.getElementById('navDrawer');
+      const burger = document.getElementById('hamburger');
+      drawer.classList.remove('open');
+      burger.classList.remove('open');
+      document.body.style.overflow = '';
     }
 
     // Page navigation
@@ -1737,14 +1715,7 @@
       document.getElementById(id).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (id === 'products') renderProducts('all');
-      // Close drawer if open
-      const drawer = document.getElementById('navDrawer');
-      const burger = document.getElementById('hamburger');
-      if (drawer.classList.contains('open')) {
-        drawer.classList.remove('open');
-        burger.classList.remove('open');
-        document.body.style.overflow = '';
-      }
+      closeDrawer();
     }
 
     // Products data
