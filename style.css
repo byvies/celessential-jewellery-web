@@ -85,6 +85,13 @@ nav ul a:hover {
   color: var(--espresso);
 }
 
+/* Active nav link — highlights the current page */
+nav ul a.nav-active {
+  color: var(--espresso);
+  border-bottom: 1px solid var(--latte);
+  padding-bottom: 1px;
+}
+
 .nav-shopee {
   margin-left: -1.2rem;
   background: var(--rose);
@@ -99,20 +106,7 @@ nav ul a:hover {
   color: white !important;
 }
 
-/* Pages */
-.page {
-  display: none;
-  min-height: 100vh;
-}
-
-.page.active {
-  display: block;
-}
-
 /* ── HOME ── */
-#home {
-  background: var(--cream);
-}
 
 .hero {
   min-height: 100vh;
@@ -202,6 +196,9 @@ nav ul a:hover {
 }
 
 .btn-primary {
+  display: inline-block;       /* needed when used as <a> tag */
+  text-decoration: none;       /* remove underline when used as <a> tag */
+  cursor: pointer;
   background: var(--espresso);
   color: var(--cream);
   border: none;
@@ -210,7 +207,6 @@ nav ul a:hover {
   font-size: 0.78rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-
   transition: background 0.3s, transform 0.2s;
   border-radius: 2px;
 }
@@ -547,13 +543,9 @@ nav ul a:hover {
 }
 
 /* ── PRODUCTS PAGE ── */
-#products {
-  padding-top: 5rem;
-}
-
 .products-hero {
   background: linear-gradient(180deg, var(--petal) 0%, var(--blush) 50%, var(--cream) 100%);
-  padding: 4rem 4rem 3rem;
+  padding: 7rem 4rem 3rem;
   text-align: center;
 }
 
@@ -614,13 +606,9 @@ nav ul a:hover {
 }
 
 /* ── FAQs ── */
-#faqs {
-  padding-top: 5rem;
-}
-
 .faqs-hero {
   background: linear-gradient(180deg, var(--petal), var(--cream));
-  padding: 4rem 4rem 3rem;
+  padding: 7rem 4rem 3rem;
   text-align: center;
 }
 
@@ -653,7 +641,7 @@ nav ul a:hover {
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 0;
-
+  cursor: pointer;
   font-size: 0.95rem;
   color: var(--espresso);
   font-weight: 400;
@@ -709,10 +697,6 @@ nav ul a:hover {
 }
 
 /* ── ABOUT ── */
-#about {
-  padding-top: 5rem;
-}
-
 .about-hero {
   min-height: 60vh;
   background: linear-gradient(135deg, var(--petal) 0%, var(--blush) 45%, var(--beige) 100%);
@@ -721,7 +705,7 @@ nav ul a:hover {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 4rem;
+  padding: 7rem 4rem 4rem;
   position: relative;
   overflow: hidden;
 }

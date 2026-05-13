@@ -20,23 +20,31 @@ function closeDrawer() {
   document.body.style.overflow = '';
 }
 
-// Page navigation
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  if (id === 'products') renderProducts('all');
-  closeDrawer();
-}
-
 // ═══════════════════════════════════════════════════════════
-// PRODUCTS DATA — 39 products total.
-// For each product, fill in:
-//   name: "Your product name"
-//   type: one of 'bracelet' | 'keychain' | 'earring' | 'necklace' | 'pin' | 'set'
-//   price: number (e.g. 25)
-//   shopeeUrl: "https://shopee.com.my/YOUR_PRODUCT_LINK"
-//   img: "images/your-photo.jpg"  ← set this when ready; leave "" for placeholder
+// HOW TO EDIT PRODUCTS (main.js is the only file you need for all 39 products)
+//
+// Each product in the array below has 5 fields to fill in:
+//
+//   name:      The product name shown on the card.
+//              Example: 'Pearl Bow Bracelet'
+//
+//   type:      The category — must be exactly one of:
+//              'bracelet' | 'keychain' | 'earring' | 'necklace' | 'pin' | 'set'
+//
+//   price:     A number. Set to 0 to show 'RM —' until you're ready.
+//              Example: 25  (displays as "RM 25")
+//
+//   shopeeUrl: The full URL to YOUR specific Shopee product listing.
+//              Example: 'https://shopee.com.my/product/123456/987654'
+//              ⚠️  Do NOT include a single quote ' inside the URL or it will break.
+//              ⚠️  Always copy the URL directly from your Shopee seller dashboard.
+//
+//   img:       Path to the product image file.
+//              Example: 'images/bracelet-pearl.jpg'
+//              → Create an "images" folder next to index.html and put your photos there.
+//              → Recommended: square or 3:4 ratio, JPG or WebP format.
+//              → Leave as '' (empty string) to show the placeholder until you have a photo.
+//
 // ═══════════════════════════════════════════════════════════
 const GRADIENTS = [
   'linear-gradient(145deg,#f5bfc1,#f0d8cc)',
@@ -103,6 +111,7 @@ const CATEGORY_LABELS = {
 
 function renderProducts(filter) {
   const grid = document.getElementById('productsGrid');
+  if (!grid) return;
   const filtered = filter === 'all' ? products : products.filter(p => p.type === filter);
   grid.innerHTML = filtered.map((p, i) => {
     const grad = GRADIENTS[i % GRADIENTS.length];
@@ -141,5 +150,5 @@ function toggleFaq(el) {
   if (!wasOpen) item.classList.add('open');
 }
 
-// Init products on load
+// Init products grid if on products page
 renderProducts('all');

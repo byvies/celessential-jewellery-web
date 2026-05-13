@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Celessential Jewellery — About Us</title>
+  <meta name="description" content="Learn about Celessential Jewellery — a small Malaysian brand making beautiful, affordable jewellery for everyday dreamers.">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="logo" href="index.html">Celessential <span>✦</span></a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="faqs.html">FAQs</a></li>
+      <li><a href="about.html" class="nav-active">About Us</a></li>
+      <li>
+        <!-- ✏️ EDIT: Replace YOUR_INSTAGRAM_HERE with your real Instagram username -->
+        <a href="https://www.instagram.com/YOUR_INSTAGRAM_HERE" target="_blank" class="nav-instagram" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+          <span>Instagram</span>
+        </a>
+      </li>
+      <!-- ✏️ EDIT: Replace with your Shopee store URL -->
+      <li><a href="https://shopee.com.my" target="_blank" class="nav-shopee">Shop on Shopee</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE DRAWER -->
+  <div class="nav-drawer" id="navDrawer">
+    <button class="drawer-close" onclick="closeDrawer()" aria-label="Close menu">✕</button>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="faqs.html">FAQs</a>
+    <a href="about.html">About Us</a>
+    <!-- ✏️ EDIT: Same Instagram URL as nav above -->
+    <a href="https://www.instagram.com/YOUR_INSTAGRAM_HERE" target="_blank" class="drawer-shopee" style="background:linear-gradient(135deg,#f9ece7,#e8d8cc);margin-top:0;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:6px"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+      Instagram
+    </a>
+    <!-- ✏️ EDIT: Same Shopee store URL as nav above -->
+    <a href="https://shopee.com.my" target="_blank" class="drawer-shopee">Shop on Shopee</a>
+  </div>
+
+  <!-- ABOUT PAGE CONTENT -->
+  <div class="about-hero">
+    <div class="about-eyebrow">Our Story</div>
+    <h1>Born from a love<br>of <em>little luxuries</em></h1>
+    <p>Celessential Jewellery is a small Malaysian brand that believes every person deserves to feel beautiful — without the luxury price tag.</p>
+  </div>
+
+  <div class="about-body">
+    <div class="about-story">
+      <h2>How it all<br><em>began</em></h2>
+      <p>Celessential started as a simple idea: jewellery that feels celestial but costs down-to-earth. Founded by a young Malaysian with a passion for aesthetics and a tight budget, the brand was born from the belief that beauty should be within everyone's reach.</p>
+      <p>What began as a small Shopee store has grown into a curated collection of dreamy, romantic, and delicate pieces — each chosen with care and intention.</p>
+      <p>Every ring, necklace, bracelet, and earring in our collection is a small reminder to embrace the little luxuries that make everyday life more beautiful.</p>
+    </div>
+
+    <div class="about-values">
+      <h2>What we<br><em>stand for</em></h2>
+      <div class="value-list">
+        <div class="value-item">
+          <h4>✦ Accessible Beauty</h4>
+          <p>We keep our prices between RM 20–40 so that everyone can afford to feel a little celestial.</p>
+        </div>
+        <div class="value-item">
+          <h4>◇ Thoughtful Curation</h4>
+          <p>Every piece is handpicked to match a soft, romantic, and timeless aesthetic that suits all styles.</p>
+        </div>
+        <div class="value-item">
+          <h4>○ Customer First</h4>
+          <p>We partner with Shopee to give you a secure, protected, and convenient shopping experience.</p>
+        </div>
+        <div class="value-item">
+          <h4>✿ Community &amp; Love</h4>
+          <p>Built for dreamers, romantics, and everyday wearers — people who find joy in the small things.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-shopee-cta">
+    <div>
+      <h3>Ready to find your<br><em>new favourite piece?</em></h3>
+      <p style="color:var(--muted);margin-top:0.5rem;font-size:0.82rem;">Browse our full collection on Shopee — secure checkout &amp; buyer protection.</p>
+    </div>
+    <!-- ✏️ EDIT: Replace with your Shopee store URL -->
+    <button class="btn-shopee" onclick="window.open('https://shopee.com.my','_blank')">Shop on Shopee</button>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Celessential ✦</div>
+    <p>© 2026 Celessential Jewellery · All rights reserved</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="faqs.html">FAQs</a>
+      <a href="https://shopee.com.my" target="_blank">Shopee</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
