@@ -1,0 +1,145 @@
+// Mobile drawer
+function toggleDrawer() {
+  const drawer = document.getElementById('navDrawer');
+  const burger = document.getElementById('hamburger');
+  const isOpen = drawer.classList.contains('open');
+  if (isOpen) {
+    closeDrawer();
+  } else {
+    drawer.classList.add('open');
+    burger.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeDrawer() {
+  const drawer = document.getElementById('navDrawer');
+  const burger = document.getElementById('hamburger');
+  drawer.classList.remove('open');
+  burger.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Page navigation
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'products') renderProducts('all');
+  closeDrawer();
+}
+
+// ═══════════════════════════════════════════════════════════
+// PRODUCTS DATA — 39 products total.
+// For each product, fill in:
+//   name: "Your product name"
+//   type: one of 'bracelet' | 'keychain' | 'earring' | 'necklace' | 'pin' | 'set'
+//   price: number (e.g. 25)
+//   shopeeUrl: "https://shopee.com.my/YOUR_PRODUCT_LINK"
+//   img: "images/your-photo.jpg"  ← set this when ready; leave "" for placeholder
+// ═══════════════════════════════════════════════════════════
+const GRADIENTS = [
+  'linear-gradient(145deg,#f5bfc1,#f0d8cc)',
+  'linear-gradient(145deg,#fcd9db,#f5bfc1)',
+  'linear-gradient(145deg,#f0d8cc,#fcd9db)',
+  'linear-gradient(145deg,#f5bfc1,#fce8e9)',
+  'linear-gradient(145deg,#fce8e9,#f5bfc1)',
+  'linear-gradient(145deg,#f0d8cc,#f5bfc1)',
+];
+const PLACEHOLDER_SVG = `<div class="product-img-placeholder"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c9a99a" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Product Photo</div>`;
+
+const products = [
+  // ── BRACELETS (13) ──
+  { name: 'Bracelet 1',  type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Bracelet 2',  type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Bracelet 3',  type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Bracelet 4',  type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Bracelet 5',  type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Bracelet 6',  type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Bracelet 7',  type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Bracelet 8',  type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Bracelet 9',  type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Bracelet 10', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Bracelet 11', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Bracelet 12', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Bracelet 13', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  // ── KEYCHAINS & PHONE CHARMS (14) ──
+  { name: 'Keychain / Phone Charm 1',  type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Keychain / Phone Charm 2',  type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Keychain / Phone Charm 3',  type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Keychain / Phone Charm 4',  type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Keychain / Phone Charm 5',  type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Keychain / Phone Charm 6',  type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Keychain / Phone Charm 7',  type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Keychain / Phone Charm 8',  type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Keychain / Phone Charm 9',  type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Keychain / Phone Charm 10', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Keychain / Phone Charm 11', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Keychain / Phone Charm 12', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Keychain / Phone Charm 13', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Keychain / Phone Charm 14', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  // ── EARRINGS (5) ──
+  { name: 'Earring 1', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Earring 2', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Earring 3', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Earring 4', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Earring 5', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  // ── NECKLACES (2) ──
+  { name: 'Necklace 1', type: 'necklace', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Necklace 2', type: 'necklace', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  // ── PINS (3) ──
+  { name: 'Pin 1', type: 'pin', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Pin 2', type: 'pin', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Pin 3', type: 'pin', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  // ── SETS (2) ──
+  { name: 'Set 1', type: 'set', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Set 2', type: 'set', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+];
+
+const CATEGORY_LABELS = {
+  bracelet: 'Bracelet', keychain: 'Keychain & Phone Charm',
+  earring: 'Earring', necklace: 'Necklace', pin: 'Pin', set: 'Set'
+};
+
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.type === filter);
+  grid.innerHTML = filtered.map((p, i) => {
+    const grad = GRADIENTS[i % GRADIENTS.length];
+    const imgContent = p.img
+      ? `<img src="${p.img}" alt="${p.name}">`
+      : PLACEHOLDER_SVG;
+    const priceDisplay = p.price > 0 ? `RM ${p.price}` : 'RM —';
+    return `
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-img-bg" style="background:${grad};">${imgContent}</div>
+          <div class="product-overlay">
+            <button class="shopee-btn" onclick="window.open('${p.shopeeUrl}','_blank')">Buy on Shopee</button>
+          </div>
+        </div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-meta">
+          <span class="product-type">${CATEGORY_LABELS[p.type] || p.type}</span>
+          <span class="product-price">${priceDisplay}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function filterProducts(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(type);
+}
+
+// FAQ accordion
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// Init products on load
+renderProducts('all');
