@@ -10,16 +10,28 @@
     rel="stylesheet">
   <style>
     :root {
-      --blush: #f5d5cb;
-      --rose: #e8b4a4;
-      --petal: #f9ece7;
-      --beige: #f2e8df;
-      --warm: #e8d8cc;
-      --latte: #c9a99a;
-      --espresso: #7a5c55;
-      --cream: #fdf6f2;
-      --text: #3d2b27;
-      --muted: #9a7870;
+      --blush: #f5bfc1;
+      /* pastel pink - light (richer) */
+      --rose: #ee9498;
+      /* pastel pink - mid (deeper) */
+      --petal: #fcd9db;
+      /* pastel pink - softest (more pink) */
+      --beige: #f0e6d3;
+      /* beige - warm */
+      --warm: #e5d5be;
+      /* beige - deeper */
+      --latte: #b8896e;
+      /* brown - medium */
+      --espresso: #6b4535;
+      /* brown - deep */
+      --cream: #fdf6f6;
+      /* off-white with pink undertone */
+      --text: #3a2218;
+      /* dark brown text */
+      --muted: #9e7868;
+      /* muted brown */
+      --pink-accent: #f2a0a4;
+      /* vibrant pink accent */
     }
 
     * {
@@ -50,9 +62,9 @@
       align-items: center;
       justify-content: space-between;
       padding: 1.4rem 4rem;
-      background: rgba(253, 246, 242, 0.85);
+      background: rgba(253, 246, 246, 0.88);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--warm);
+      border-bottom: 1px solid var(--blush);
     }
 
     .logo {
@@ -71,7 +83,13 @@
     nav ul {
       list-style: none;
       display: flex;
+      align-items: center;
       gap: 2.5rem;
+    }
+
+    nav ul li {
+      display: flex;
+      align-items: center;
     }
 
     nav ul a {
@@ -82,6 +100,7 @@
       color: var(--muted);
       transition: color 0.3s;
       font-weight: 400;
+      line-height: 1;
     }
 
     nav ul a:hover {
@@ -89,6 +108,7 @@
     }
 
     .nav-shopee {
+      margin-left: -1.2rem;
       background: var(--rose);
       color: var(--espresso) !important;
       padding: 0.5rem 1.2rem;
@@ -119,10 +139,10 @@
     .hero {
       min-height: 100vh;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.2fr;
       align-items: center;
       padding: 8rem 4rem 4rem;
-      gap: 4rem;
+      gap: 2rem;
       position: relative;
       overflow: hidden;
     }
@@ -135,6 +155,18 @@
       width: 600px;
       height: 600px;
       background: radial-gradient(circle, var(--blush) 0%, transparent 70%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--petal) 0%, transparent 70%);
       opacity: 0.5;
       pointer-events: none;
     }
@@ -235,31 +267,62 @@
       align-items: center;
     }
 
-    .hero-frame {
+    /* Hero 3-photo grid */
+    .hero-photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.7rem;
       width: 100%;
-      max-width: 420px;
-      aspect-ratio: 3/4;
-      background: linear-gradient(135deg, var(--beige), var(--blush));
-      border-radius: 4px;
+      max-width: 100%;
       position: relative;
-      overflow: hidden;
-      box-shadow: 0 40px 80px rgba(122, 92, 85, 0.15);
     }
 
-    .hero-frame .jewel-svg {
-      position: absolute;
-      inset: 0;
+    .hero-photo-grid .hero-photo {
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(107, 69, 53, 0.12);
+    }
+
+    .hero-photo-grid .hero-photo:first-child {
+      aspect-ratio: 1 / 1.3;
+      grid-row: span 1;
+      align-self: end;
+    }
+
+    .hero-photo-grid .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-photo-grid .hero-photo .img-placeholder {
+      width: 100%;
+      height: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 0.5rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--latte);
     }
 
-    .hero-frame .float-tag {
+    .hero-photo-grid .hero-photo .img-placeholder svg {
+      opacity: 0.35;
+    }
+
+    .hero-photo-grid .float-tag {
       position: absolute;
-      bottom: 2rem;
-      left: -2rem;
+      bottom: -0.8rem;
+      left: -1.5rem;
       background: white;
-      padding: 1rem 1.3rem;
+      padding: 0.8rem 1.1rem;
       border-radius: 4px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
       font-size: 0.75rem;
@@ -278,11 +341,17 @@
 
     /* Marquee strip */
     .marquee-strip {
-      background: var(--espresso);
+      background: linear-gradient(90deg, var(--espresso) 0%, #7d3d28 50%, var(--espresso) 100%);
       color: var(--cream);
       padding: 0.8rem 0;
       overflow: hidden;
       white-space: nowrap;
+    }
+
+    .marquee-inner span.dot {
+      color: var(--blush);
+      padding: 0;
+      letter-spacing: 0;
     }
 
     .marquee-inner {
@@ -294,11 +363,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      padding: 0 2rem;
-    }
-
-    .marquee-inner span.dot {
-      color: var(--rose);
+      padding: 0 1.5rem;
     }
 
     @keyframes marquee {
@@ -361,7 +426,7 @@
     .product-card {}
 
     .product-img {
-      aspect-ratio: 3/4;
+      aspect-ratio: 1 / 1;
       border-radius: 3px;
       overflow: hidden;
       margin-bottom: 1rem;
@@ -392,7 +457,7 @@
     }
 
     .product-card:hover .product-overlay {
-      background: rgba(122, 92, 85, 0.12);
+      background: rgba(238, 148, 152, 0.15);
     }
 
     .product-overlay .shopee-btn {
@@ -447,7 +512,7 @@
     /* Aesthetic band */
     .aesthetic-band {
       padding: 6rem 4rem;
-      background: linear-gradient(135deg, var(--beige), var(--petal));
+      background: linear-gradient(135deg, var(--petal) 0%, var(--blush) 40%, var(--beige) 100%);
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4rem;
@@ -511,7 +576,7 @@
     }
 
     .products-hero {
-      background: linear-gradient(180deg, var(--petal), var(--cream));
+      background: linear-gradient(180deg, var(--petal) 0%, var(--blush) 50%, var(--cream) 100%);
       padding: 4rem 4rem 3rem;
       text-align: center;
     }
@@ -530,7 +595,8 @@
     }
 
     .products-hero p {
-      color: var(--muted);
+      color: var(--espresso);
+      opacity: 0.65;
       font-size: 0.88rem;
       letter-spacing: 0.08em;
     }
@@ -567,8 +633,8 @@
     .products-grid {
       padding: 3rem 4rem 6rem;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
     }
 
     /* ── FAQs ── */
@@ -618,24 +684,49 @@
     }
 
     .faq-q .icon {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border: 1px solid var(--warm);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
+      flex-shrink: 0;
+      transition: transform 0.3s, background 0.3s, border-color 0.3s;
       color: var(--latte);
-      transition: transform 0.3s, background 0.3s;
+    }
+
+    .faq-q .icon svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      fill: none;
+      display: block;
       flex-shrink: 0;
     }
 
     .faq-item.open .faq-q .icon {
-      transform: rotate(45deg);
       background: var(--rose);
       border-color: var(--rose);
       color: white;
+    }
+
+    .faq-item.open .faq-q .icon .icon-close {
+      display: block;
+    }
+
+    .faq-item.open .faq-q .icon .icon-plus {
+      display: none;
+    }
+
+    .faq-q .icon .icon-close {
+      display: none;
+    }
+
+    .faq-q .icon .icon-plus {
+      display: block;
     }
 
     .faq-a {
@@ -659,7 +750,7 @@
 
     .about-hero {
       min-height: 60vh;
-      background: linear-gradient(135deg, var(--beige), var(--petal), var(--blush));
+      background: linear-gradient(135deg, var(--petal) 0%, var(--blush) 45%, var(--beige) 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -759,7 +850,7 @@
 
     .value-item {
       padding: 1.3rem 1.5rem;
-      background: linear-gradient(135deg, var(--petal), var(--beige));
+      background: linear-gradient(135deg, var(--petal), var(--blush) 60%, var(--beige));
       border-radius: 4px;
       border-left: 3px solid var(--rose);
     }
@@ -831,11 +922,10 @@
     footer {
       background: var(--text);
       color: var(--warm);
-      padding: 3rem 4rem;
-      display: flex;
-      justify-content: space-between;
+      padding: 2.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      flex-wrap: wrap;
       gap: 1rem;
     }
 
@@ -844,16 +934,24 @@
       font-size: 1.3rem;
       font-style: italic;
       color: var(--blush);
+      grid-column: 2;
+      text-align: center;
+      white-space: nowrap;
     }
 
     footer p {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--muted);
+      grid-column: 1;
+      grid-row: 1;
     }
 
     .footer-links {
       display: flex;
       gap: 1.5rem;
+      justify-content: flex-end;
+      grid-column: 3;
+      grid-row: 1;
     }
 
     .footer-links a {
@@ -914,8 +1012,8 @@
       }
     }
 
-    .hero-frame {
-      animation: floatY 5s ease-in-out infinite;
+    .hero-photo-grid {
+      animation: floatY 6s ease-in-out infinite;
     }
 
     /* ── MOBILE NAV ── */
@@ -1024,8 +1122,8 @@
         gap: 2.5rem;
       }
 
-      .hero-frame {
-        max-width: 320px;
+      .hero-photo-grid {
+        max-width: 340px;
       }
 
       .product-grid {
@@ -1043,7 +1141,7 @@
 
       .products-grid {
         padding: 2rem 3rem 5rem;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 1.5rem;
       }
 
@@ -1058,7 +1156,7 @@
       }
 
       footer {
-        padding: 2.5rem 3rem;
+        padding: 2rem 3rem;
       }
     }
 
@@ -1085,6 +1183,10 @@
       }
 
       .hero-visual {
+        display: none;
+      }
+
+      .hero-photo-grid {
         display: none;
       }
 
@@ -1229,31 +1331,262 @@
 
       /* Footer */
       footer {
-        flex-direction: column;
+        grid-template-columns: 1fr;
         text-align: center;
         padding: 2rem 1.5rem;
-        gap: 1rem;
+        gap: 0.8rem;
+      }
+
+      footer p {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .footer-logo {
+        grid-column: 1;
+        grid-row: 1;
       }
 
       .footer-links {
-        flex-wrap: wrap;
+        grid-column: 1;
+        grid-row: 3;
         justify-content: center;
+        flex-wrap: wrap;
         gap: 1rem;
       }
     }
 
-    /* ── SMALL MOBILE (max 400px) ── */
-    @media (max-width: 400px) {
-      .product-grid {
-        grid-template-columns: 1fr;
+    /* ── INSTAGRAM BUTTON ── */
+    .nav-instagram {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, #e8839a, #c56882);
+      color: white !important;
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 400;
+      padding: 0.5rem 1.2rem;
+      border-radius: 100px;
+      transition: opacity 0.3s, transform 0.2s !important;
+    }
+
+    .nav-instagram:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+      color: white !important;
+    }
+
+    .nav-instagram svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* ── PRODUCT IMAGE PLACEHOLDER ── */
+    .product-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--latte);
+    }
+
+    .product-img-placeholder svg {
+      opacity: 0.35;
+    }
+
+    /* When real img is inside product-img-bg, make it fill correctly */
+    .product-img-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* ── REVIEWS MARQUEE ── */
+    .reviews-section {
+      padding: 5rem 0 5rem;
+      overflow: hidden;
+      background: var(--cream);
+      border-top: 1px solid var(--warm);
+      border-bottom: 1px solid var(--warm);
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 0 2rem;
+    }
+
+    .reviews-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 300;
+      color: var(--espresso);
+      line-height: 1.1;
+    }
+
+    .reviews-header h2 em {
+      font-style: italic;
+      color: var(--latte);
+    }
+
+    .reviews-header p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      letter-spacing: 0.08em;
+    }
+
+    .reviews-track {
+      display: flex;
+      width: max-content;
+      animation: reviewScroll 28s linear infinite;
+    }
+
+    .reviews-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes reviewScroll {
+      from {
+        transform: translateX(0);
       }
 
-      .products-grid {
-        grid-template-columns: 1fr;
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .review-card {
+      width: 300px;
+      flex-shrink: 0;
+      background: white;
+      border: 1px solid var(--blush);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-right: 1.2rem;
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 0.8rem;
+    }
+
+    .review-stars span {
+      color: #e8a87c;
+      font-size: 0.85rem;
+    }
+
+    .review-text {
+      font-size: 0.85rem;
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .review-author {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .review-author strong {
+      display: block;
+      color: var(--espresso);
+      font-weight: 400;
+      margin-bottom: 0.15rem;
+    }
+
+    /* ── INSTAGRAM CTA ── */
+    .instagram-section {
+      padding: 4rem;
+      background: linear-gradient(135deg, var(--blush) 0%, var(--petal) 50%, var(--beige) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .instagram-section .ig-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+      font-weight: 300;
+      color: var(--espresso);
+    }
+
+    .instagram-section .ig-text h3 em {
+      font-style: italic;
+      color: var(--latte);
+    }
+
+    .instagram-section .ig-text p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    .btn-instagram {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, #e8839a, #c56882);
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.3s, transform 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-instagram:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .btn-instagram svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      .reviews-section {
+        padding: 3.5rem 0;
       }
 
-      nav {
-        padding: 1rem;
+      .review-card {
+        width: 260px;
+      }
+
+      .instagram-section {
+        padding: 3rem 1.5rem;
+        flex-direction: column;
+      }
+
+      .nav-instagram span {
+        display: none;
       }
     }
   </style>
@@ -1270,7 +1603,19 @@
       <li><a href="#" onclick="showPage('products')">Products</a></li>
       <li><a href="#" onclick="showPage('faqs')">FAQs</a></li>
       <li><a href="#" onclick="showPage('about')">About Us</a></li>
-      <li><a href="https://shopee.com.my" target="_blank" class="nav-shopee">Shop on Shopee →</a></li>
+      <li>
+        <a href="https://www.instagram.com/YOUR_INSTAGRAM_HERE" target="_blank" class="nav-instagram"
+          aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Instagram</span>
+        </a>
+      </li>
+      <li><a href="https://shopee.com.my" target="_blank" class="nav-shopee">Shop on Shopee</a></li>
     </ul>
     <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -1284,7 +1629,17 @@
     <a href="#" onclick="showPage('products')">Products</a>
     <a href="#" onclick="showPage('faqs')">FAQs</a>
     <a href="#" onclick="showPage('about')">About Us</a>
-    <a href="https://shopee.com.my" target="_blank" class="drawer-shopee">Shop on Shopee →</a>
+    <a href="https://www.instagram.com/YOUR_INSTAGRAM_HERE" target="_blank" class="drawer-shopee"
+      style="background:linear-gradient(135deg,#f9ece7,#e8d8cc);margin-top:0;" onclick="closeDrawer()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:6px">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
+      </svg>
+      Instagram
+    </a>
+    <a href="https://shopee.com.my" target="_blank" class="drawer-shopee" onclick="closeDrawer()">Shop on Shopee</a>
   </div>
 
   <!-- ══════════ HOME ══════════ -->
@@ -1298,29 +1653,48 @@
           beauty should never break the bank.</p>
         <div class="hero-cta">
           <button class="btn-primary" onclick="showPage('products')">Explore Collection</button>
-          <button class="btn-ghost" onclick="window.open('https://shopee.com.my','_blank')">Shop on Shopee →</button>
+          <button class="btn-ghost" onclick="window.open('https://shopee.com.my','_blank')">Shop on Shopee</button>
         </div>
       </div>
       <div class="hero-visual">
-        <div class="hero-frame">
-          <div class="jewel-svg">
-            <svg width="220" height="280" viewBox="0 0 220 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="110" cy="100" r="55" fill="none" stroke="#e8b4a4" stroke-width="1.5" />
-              <circle cx="110" cy="100" r="42" fill="none" stroke="#c9a99a" stroke-width="0.8" stroke-dasharray="4 4" />
-              <circle cx="110" cy="100" r="16" fill="#e8b4a4" opacity="0.5" />
-              <circle cx="110" cy="100" r="8" fill="#c9a99a" />
-              <line x1="110" y1="45" x2="110" y2="155" stroke="#e8b4a4" stroke-width="0.8" opacity="0.5" />
-              <line x1="55" y1="100" x2="165" y2="100" stroke="#e8b4a4" stroke-width="0.8" opacity="0.5" />
-              <circle cx="110" cy="45" r="4" fill="#e8b4a4" />
-              <circle cx="110" cy="155" r="4" fill="#e8b4a4" />
-              <circle cx="55" cy="100" r="4" fill="#e8b4a4" />
-              <circle cx="165" cy="100" r="4" fill="#e8b4a4" />
-              <line x1="110" y1="155" x2="110" y2="220" stroke="#c9a99a" stroke-width="1" />
-              <ellipse cx="110" cy="225" rx="12" ry="18" fill="none" stroke="#c9a99a" stroke-width="1.5" />
-              <ellipse cx="110" cy="225" rx="6" ry="10" fill="#e8b4a4" opacity="0.5" />
-              <text x="110" y="265" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="11"
-                fill="#c9a99a" font-style="italic">Celessential</text>
-            </svg>
+        <div class="hero-photo-grid">
+          <!-- ═══════════════════════════════════════════════
+               HERO PHOTOS — Replace each placeholder with your image:
+               <img src="images/hero-1.jpg" alt="Celessential Jewellery">
+               Recommended: square or close-to-square, JPG/WebP
+          ════════════════════════════════════════════════ -->
+          <div class="hero-photo">
+            <!-- HERO IMAGE 1 -->
+            <div class="img-placeholder" style="background:linear-gradient(145deg,#f7cfd0,#e5d5be);">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b8896e" stroke-width="1">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+              Photo 1
+            </div>
+          </div>
+          <div class="hero-photo">
+            <!-- HERO IMAGE 2 -->
+            <div class="img-placeholder" style="background:linear-gradient(145deg,#fce8e9,#f7cfd0);">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b8896e" stroke-width="1">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+              Photo 2
+            </div>
+          </div>
+          <div class="hero-photo">
+            <!-- HERO IMAGE 3 -->
+            <div class="img-placeholder" style="background:linear-gradient(145deg,#f0e6d3,#fce8e9);">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b8896e" stroke-width="1">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+              Photo 3
+            </div>
           </div>
           <div class="float-tag">
             <div class="label">Starting from</div>
@@ -1353,95 +1727,113 @@
         <a href="#" class="section-link" onclick="showPage('products')">View All Products →</a>
       </div>
       <div class="product-grid">
-        <!-- Card 1 -->
+        <!-- ═══════════════════════════════════════════
+             FEATURED PRODUCTS — 4 showcase cards.
+             To add your image, replace the .product-img-placeholder div with:
+             <img src="YOUR_IMAGE.jpg" alt="Product Name">
+             Recommended: square or 3:4 ratio, JPG/WebP
+        ════════════════════════════════════════════ -->
+
+        <!-- Featured Card 1 -->
         <div class="product-card">
           <div class="product-img">
-            <div class="product-img-bg" style="background: linear-gradient(145deg,#f5d5cb,#e8d8cc);">
-              <svg width="80" height="100" viewBox="0 0 80 100" fill="none">
-                <ellipse cx="40" cy="38" rx="22" ry="22" stroke="#c9a99a" stroke-width="1.5" fill="none" />
-                <ellipse cx="40" cy="38" rx="11" ry="11" fill="#e8b4a4" opacity="0.6" />
-                <line x1="40" y1="60" x2="40" y2="85" stroke="#c9a99a" stroke-width="1" />
-                <ellipse cx="40" cy="90" rx="7" ry="10" stroke="#c9a99a" stroke-width="1" fill="none" />
-              </svg>
+            <div class="product-img-bg" style="background:linear-gradient(145deg,#f5d5cb,#e8d8cc);">
+              <!-- PRODUCT IMAGE 1 -->
+              <div class="product-img-placeholder">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c9a99a" stroke-width="1">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="M21 15l-5-5L5 21" />
+                </svg>
+                Product Photo
+              </div>
             </div>
             <div class="product-overlay">
-              <button class="shopee-btn" onclick="window.open('https://shopee.com.my','_blank')">Buy on Shopee
-                ✦</button>
+              <button class="shopee-btn" onclick="window.open('https://shopee.com.my','_blank')">Buy on Shopee</button>
             </div>
           </div>
-          <div class="product-name">Luna Drop Pendant</div>
+          <div class="product-name">Product Name 1</div>
           <div class="product-meta">
-            <span class="product-type">Necklace</span>
-            <span class="product-price">RM 25</span>
+            <span class="product-type">Category</span>
+            <span class="product-price">RM 00</span>
           </div>
         </div>
-        <!-- Card 2 -->
+
+        <!-- Featured Card 2 -->
         <div class="product-card">
           <div class="product-img">
-            <div class="product-img-bg" style="background: linear-gradient(145deg,#f9ece7,#f5d5cb);">
-              <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-                <circle cx="40" cy="40" r="30" stroke="#c9a99a" stroke-width="1.5" fill="none" />
-                <circle cx="40" cy="40" r="18" stroke="#e8b4a4" stroke-width="1" fill="none" stroke-dasharray="3 3" />
-                <circle cx="40" cy="12" r="4" fill="#e8b4a4" />
-                <circle cx="40" cy="68" r="4" fill="#e8b4a4" />
-                <circle cx="12" cy="40" r="4" fill="#e8b4a4" />
-                <circle cx="68" cy="40" r="4" fill="#e8b4a4" />
-              </svg>
+            <div class="product-img-bg" style="background:linear-gradient(145deg,#f9ece7,#f5d5cb);">
+              <!-- PRODUCT IMAGE 2 -->
+              <div class="product-img-placeholder">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c9a99a" stroke-width="1">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="M21 15l-5-5L5 21" />
+                </svg>
+                Product Photo
+              </div>
             </div>
             <div class="product-overlay">
-              <button class="shopee-btn" onclick="window.open('https://shopee.com.my','_blank')">Buy on Shopee
-                ✦</button>
+              <button class="shopee-btn" onclick="window.open('https://shopee.com.my','_blank')">Buy on Shopee</button>
             </div>
           </div>
-          <div class="product-name">Soleil Ring Band</div>
+          <div class="product-name">Product Name 2</div>
           <div class="product-meta">
-            <span class="product-type">Ring</span>
-            <span class="product-price">RM 20</span>
+            <span class="product-type">Category</span>
+            <span class="product-price">RM 00</span>
           </div>
         </div>
-        <!-- Card 3 -->
+
+        <!-- Featured Card 3 -->
         <div class="product-card">
           <div class="product-img">
-            <div class="product-img-bg" style="background: linear-gradient(145deg,#e8d8cc,#f2e8df);">
-              <svg width="80" height="100" viewBox="0 0 80 100" fill="none">
-                <path d="M40 10 L50 35 L75 35 L55 52 L63 78 L40 62 L17 78 L25 52 L5 35 L30 35 Z" stroke="#c9a99a"
-                  stroke-width="1.5" fill="#e8b4a4" fill-opacity="0.4" />
-                <circle cx="40" cy="44" r="8" fill="#c9a99a" opacity="0.7" />
-              </svg>
+            <div class="product-img-bg" style="background:linear-gradient(145deg,#e8d8cc,#f2e8df);">
+              <!-- PRODUCT IMAGE 3 -->
+              <div class="product-img-placeholder">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c9a99a" stroke-width="1">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="M21 15l-5-5L5 21" />
+                </svg>
+                Product Photo
+              </div>
             </div>
             <div class="product-overlay">
-              <button class="shopee-btn" onclick="window.open('https://shopee.com.my','_blank')">Buy on Shopee
-                ✦</button>
+              <button class="shopee-btn" onclick="window.open('https://shopee.com.my','_blank')">Buy on Shopee</button>
             </div>
           </div>
-          <div class="product-name">Star Charm Earring</div>
+          <div class="product-name">Product Name 3</div>
           <div class="product-meta">
-            <span class="product-type">Earrings</span>
-            <span class="product-price">RM 22</span>
+            <span class="product-type">Category</span>
+            <span class="product-price">RM 00</span>
           </div>
         </div>
-        <!-- Card 4 -->
+
+        <!-- Featured Card 4 -->
         <div class="product-card">
           <div class="product-img">
-            <div class="product-img-bg" style="background: linear-gradient(145deg,#f5d5cb,#f9ece7);">
-              <svg width="90" height="60" viewBox="0 0 90 60" fill="none">
-                <path d="M10 30 Q45 5 80 30 Q45 55 10 30Z" stroke="#c9a99a" stroke-width="1.5" fill="none" />
-                <circle cx="45" cy="30" r="10" fill="#e8b4a4" opacity="0.7" />
-                <circle cx="20" cy="30" r="5" stroke="#c9a99a" stroke-width="1" fill="none" />
-                <circle cx="70" cy="30" r="5" stroke="#c9a99a" stroke-width="1" fill="none" />
-              </svg>
+            <div class="product-img-bg" style="background:linear-gradient(145deg,#f5d5cb,#f9ece7);">
+              <!-- PRODUCT IMAGE 4 -->
+              <div class="product-img-placeholder">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c9a99a" stroke-width="1">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="M21 15l-5-5L5 21" />
+                </svg>
+                Product Photo
+              </div>
             </div>
             <div class="product-overlay">
-              <button class="shopee-btn" onclick="window.open('https://shopee.com.my','_blank')">Buy on Shopee
-                ✦</button>
+              <button class="shopee-btn" onclick="window.open('https://shopee.com.my','_blank')">Buy on Shopee</button>
             </div>
           </div>
-          <div class="product-name">Petal Link Bracelet</div>
+          <div class="product-name">Product Name 4</div>
           <div class="product-meta">
-            <span class="product-type">Bracelet</span>
-            <span class="product-price">RM 28</span>
+            <span class="product-type">Category</span>
+            <span class="product-price">RM 00</span>
           </div>
         </div>
+
       </div>
     </section>
 
@@ -1476,6 +1868,110 @@
       </div>
     </section>
 
+    <!-- Reviews Marquee -->
+    <!-- ═══════════════════════════════════════════════════════
+         SHOPEE REVIEWS — Edit the 7 review cards below.
+         Update: reviewer name, product name, and review text.
+    ════════════════════════════════════════════════════════ -->
+    <section class="reviews-section">
+      <div class="reviews-header">
+        <h2>What our customers <em>say</em></h2>
+        <p>Real reviews from our Shopee store ✦ verified buyers</p>
+      </div>
+      <div class="reviews-track">
+        <!-- ── Set 1 of 7 reviews (edit these) ── -->
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"[Paste Shopee review 1 here]"</p>
+          <div class="review-author"><strong>Reviewer Name 1</strong>Product Name · Shopee</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"[Paste Shopee review 2 here]"</p>
+          <div class="review-author"><strong>Reviewer Name 2</strong>Product Name · Shopee</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"[Paste Shopee review 3 here]"</p>
+          <div class="review-author"><strong>Reviewer Name 3</strong>Product Name · Shopee</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"[Paste Shopee review 4 here]"</p>
+          <div class="review-author"><strong>Reviewer Name 4</strong>Product Name · Shopee</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"[Paste Shopee review 5 here]"</p>
+          <div class="review-author"><strong>Reviewer Name 5</strong>Product Name · Shopee</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"[Paste Shopee review 6 here]"</p>
+          <div class="review-author"><strong>Reviewer Name 6</strong>Product Name · Shopee</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"[Paste Shopee review 7 here]"</p>
+          <div class="review-author"><strong>Reviewer Name 7</strong>Product Name · Shopee</div>
+        </div>
+        <!-- ── Set 2 — duplicate for seamless loop ── -->
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"[Paste Shopee review 1 here]"</p>
+          <div class="review-author"><strong>Reviewer Name 1</strong>Product Name · Shopee</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"[Paste Shopee review 2 here]"</p>
+          <div class="review-author"><strong>Reviewer Name 2</strong>Product Name · Shopee</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"[Paste Shopee review 3 here]"</p>
+          <div class="review-author"><strong>Reviewer Name 3</strong>Product Name · Shopee</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"[Paste Shopee review 4 here]"</p>
+          <div class="review-author"><strong>Reviewer Name 4</strong>Product Name · Shopee</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"[Paste Shopee review 5 here]"</p>
+          <div class="review-author"><strong>Reviewer Name 5</strong>Product Name · Shopee</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"[Paste Shopee review 6 here]"</p>
+          <div class="review-author"><strong>Reviewer Name 6</strong>Product Name · Shopee</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text">"[Paste Shopee review 7 here]"</p>
+          <div class="review-author"><strong>Reviewer Name 7</strong>Product Name · Shopee</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instagram CTA -->
+    <!-- Replace href with your real Instagram URL -->
+    <section class="instagram-section">
+      <div class="ig-text">
+        <h3>Follow us on <em>Instagram</em></h3>
+        <p>Stay updated with new arrivals, behind-the-scenes & style inspo</p>
+      </div>
+      <a href="https://www.instagram.com/YOUR_INSTAGRAM_HERE" target="_blank" class="btn-instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
+        </svg>
+        Follow on Instagram
+      </a>
+    </section>
+
     <footer>
       <div class="footer-logo">Celessential ✦</div>
       <p>© 2026 Celessential Jewellery · All rights reserved</p>
@@ -1497,11 +1993,13 @@
     </div>
 
     <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
-      <button class="filter-btn" onclick="filterProducts('necklace', this)">Necklaces</button>
-      <button class="filter-btn" onclick="filterProducts('ring', this)">Rings</button>
-      <button class="filter-btn" onclick="filterProducts('earring', this)">Earrings</button>
-      <button class="filter-btn" onclick="filterProducts('bracelet', this)">Bracelets</button>
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All (39)</button>
+      <button class="filter-btn" onclick="filterProducts('bracelet', this)">Bracelets (13)</button>
+      <button class="filter-btn" onclick="filterProducts('keychain', this)">Keychains & Phone Charms (14)</button>
+      <button class="filter-btn" onclick="filterProducts('earring', this)">Earrings (5)</button>
+      <button class="filter-btn" onclick="filterProducts('necklace', this)">Necklaces (2)</button>
+      <button class="filter-btn" onclick="filterProducts('pin', this)">Pins (3)</button>
+      <button class="filter-btn" onclick="filterProducts('set', this)">Sets (2)</button>
     </div>
 
     <div class="products-grid" id="productsGrid">
@@ -1533,7 +2031,13 @@
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
           Where can I purchase the products?
-          <div class="icon">+</div>
+          <div class="icon"><svg class="icon-plus" viewBox="0 0 12 12">
+              <line x1="6" y1="1" x2="6" y2="11" />
+              <line x1="1" y1="6" x2="11" y2="6" />
+            </svg><svg class="icon-close" viewBox="0 0 12 12">
+              <line x1="1" y1="1" x2="11" y2="11" />
+              <line x1="11" y1="1" x2="1" y2="11" />
+            </svg></div>
         </div>
         <div class="faq-a">All our pieces are available on our official Shopee store. Simply click any "Buy
           on Shopee" button on our website and you'll be directed straight to the product listing.</div>
@@ -1542,7 +2046,13 @@
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
           What is the price range of your jewellery?
-          <div class="icon">+</div>
+          <div class="icon"><svg class="icon-plus" viewBox="0 0 12 12">
+              <line x1="6" y1="1" x2="6" y2="11" />
+              <line x1="1" y1="6" x2="11" y2="6" />
+            </svg><svg class="icon-close" viewBox="0 0 12 12">
+              <line x1="1" y1="1" x2="11" y2="11" />
+              <line x1="11" y1="1" x2="1" y2="11" />
+            </svg></div>
         </div>
         <div class="faq-a">Our pieces are priced between RM 20 and RM 40, making beautiful jewellery accessible for
           everyone. We believe style shouldn't come with a hefty price tag.</div>
@@ -1551,7 +2061,13 @@
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
           Do you offer free shipping?
-          <div class="icon">+</div>
+          <div class="icon"><svg class="icon-plus" viewBox="0 0 12 12">
+              <line x1="6" y1="1" x2="6" y2="11" />
+              <line x1="1" y1="6" x2="11" y2="6" />
+            </svg><svg class="icon-close" viewBox="0 0 12 12">
+              <line x1="1" y1="1" x2="11" y2="11" />
+              <line x1="11" y1="1" x2="1" y2="11" />
+            </svg></div>
         </div>
         <div class="faq-a">Yes! We occasionally run free shipping promotions on Shopee. You can check the current
           shipping rates and any active vouchers directly on our Shopee store page.</div>
@@ -1560,7 +2076,13 @@
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
           Do you accept custom orders?
-          <div class="icon">+</div>
+          <div class="icon"><svg class="icon-plus" viewBox="0 0 12 12">
+              <line x1="6" y1="1" x2="6" y2="11" />
+              <line x1="1" y1="6" x2="11" y2="6" />
+            </svg><svg class="icon-close" viewBox="0 0 12 12">
+              <line x1="1" y1="1" x2="11" y2="11" />
+              <line x1="11" y1="1" x2="1" y2="11" />
+            </svg></div>
         </div>
         <div class="faq-a">We do! Contact us on Instagram and we'll get back to you as soon as possible.</div>
       </div>
@@ -1568,7 +2090,13 @@
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
           How long does delivery take?
-          <div class="icon">+</div>
+          <div class="icon"><svg class="icon-plus" viewBox="0 0 12 12">
+              <line x1="6" y1="1" x2="6" y2="11" />
+              <line x1="1" y1="6" x2="11" y2="6" />
+            </svg><svg class="icon-close" viewBox="0 0 12 12">
+              <line x1="1" y1="1" x2="11" y2="11" />
+              <line x1="11" y1="1" x2="1" y2="11" />
+            </svg></div>
         </div>
         <div class="faq-a">Delivery times depend on your location and the selected courier. Within Peninsular Malaysia,
           most orders arrive within 3–7 working days. East Malaysia may take slightly longer.</div>
@@ -1577,7 +2105,13 @@
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
           Can I return or exchange an item?
-          <div class="icon">+</div>
+          <div class="icon"><svg class="icon-plus" viewBox="0 0 12 12">
+              <line x1="6" y1="1" x2="6" y2="11" />
+              <line x1="1" y1="6" x2="11" y2="6" />
+            </svg><svg class="icon-close" viewBox="0 0 12 12">
+              <line x1="1" y1="1" x2="11" y2="11" />
+              <line x1="11" y1="1" x2="1" y2="11" />
+            </svg></div>
         </div>
         <div class="faq-a">Returns and exchanges are handled through Shopee's buyer protection policy. If you receive a
           damaged or incorrect item, you can open a return request directly via the Shopee app within the allowed return
@@ -1587,7 +2121,13 @@
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
           How do I care for my jewellery?
-          <div class="icon">+</div>
+          <div class="icon"><svg class="icon-plus" viewBox="0 0 12 12">
+              <line x1="6" y1="1" x2="6" y2="11" />
+              <line x1="1" y1="6" x2="11" y2="6" />
+            </svg><svg class="icon-close" viewBox="0 0 12 12">
+              <line x1="1" y1="1" x2="11" y2="11" />
+              <line x1="11" y1="1" x2="1" y2="11" />
+            </svg></div>
         </div>
         <div class="faq-a">To keep your pieces looking their best, avoid contact with water, perfume, and lotions. Store
           them in a dry, cool place — ideally in a pouch or jewellery box. Remove jewellery before bathing, swimming, or
@@ -1597,7 +2137,13 @@
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
           Do you restock sold-out items?
-          <div class="icon">+</div>
+          <div class="icon"><svg class="icon-plus" viewBox="0 0 12 12">
+              <line x1="6" y1="1" x2="6" y2="11" />
+              <line x1="1" y1="6" x2="11" y2="6" />
+            </svg><svg class="icon-close" viewBox="0 0 12 12">
+              <line x1="1" y1="1" x2="11" y2="11" />
+              <line x1="11" y1="1" x2="1" y2="11" />
+            </svg></div>
         </div>
         <div class="faq-a">We do restock popular items periodically! Follow our Shopee store and turn on notifications
           to be the first to know when your favourite pieces are back in stock.</div>
@@ -1668,7 +2214,7 @@
         <p style="color:var(--muted);margin-top:0.5rem;font-size:0.82rem;">Browse our full collection on Shopee — secure
           checkout & buyer protection.</p>
       </div>
-      <button class="btn-shopee" onclick="window.open('https://shopee.com.my','_blank')">Shop on Shopee →</button>
+      <button class="btn-shopee" onclick="window.open('https://shopee.com.my','_blank')">Shop on Shopee</button>
     </div>
 
     <footer>
@@ -1715,64 +2261,102 @@
       closeDrawer();
     }
 
-    // Products data
-    const products = [
-      {
-        name: 'Luna Drop Pendant', type: 'necklace', price: 25, grad: 'linear-gradient(145deg,#f5d5cb,#e8d8cc)',
-        svg: '<svg width="80" height="100" viewBox="0 0 80 100" fill="none"><ellipse cx="40" cy="38" rx="22" ry="22" stroke="#c9a99a" stroke-width="1.5" fill="none"/><ellipse cx="40" cy="38" rx="11" ry="11" fill="#e8b4a4" opacity="0.6"/><line x1="40" y1="60" x2="40" y2="85" stroke="#c9a99a" stroke-width="1"/><ellipse cx="40" cy="90" rx="7" ry="10" stroke="#c9a99a" stroke-width="1" fill="none"/></svg>'
-      },
-      {
-        name: 'Soleil Ring Band', type: 'ring', price: 20, grad: 'linear-gradient(145deg,#f9ece7,#f5d5cb)',
-        svg: '<svg width="80" height="80" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="30" stroke="#c9a99a" stroke-width="1.5" fill="none"/><circle cx="40" cy="40" r="18" stroke="#e8b4a4" stroke-width="1" fill="none" stroke-dasharray="3 3"/><circle cx="40" cy="12" r="4" fill="#e8b4a4"/><circle cx="40" cy="68" r="4" fill="#e8b4a4"/><circle cx="12" cy="40" r="4" fill="#e8b4a4"/><circle cx="68" cy="40" r="4" fill="#e8b4a4"/></svg>'
-      },
-      {
-        name: 'Star Charm Earring', type: 'earring', price: 22, grad: 'linear-gradient(145deg,#e8d8cc,#f2e8df)',
-        svg: '<svg width="80" height="100" viewBox="0 0 80 100" fill="none"><path d="M40 10 L50 35 L75 35 L55 52 L63 78 L40 62 L17 78 L25 52 L5 35 L30 35 Z" stroke="#c9a99a" stroke-width="1.5" fill="#e8b4a4" fill-opacity="0.4"/><circle cx="40" cy="44" r="8" fill="#c9a99a" opacity="0.7"/></svg>'
-      },
-      {
-        name: 'Petal Link Bracelet', type: 'bracelet', price: 28, grad: 'linear-gradient(145deg,#f5d5cb,#f9ece7)',
-        svg: '<svg width="90" height="60" viewBox="0 0 90 60" fill="none"><path d="M10 30 Q45 5 80 30 Q45 55 10 30Z" stroke="#c9a99a" stroke-width="1.5" fill="none"/><circle cx="45" cy="30" r="10" fill="#e8b4a4" opacity="0.7"/><circle cx="20" cy="30" r="5" stroke="#c9a99a" stroke-width="1" fill="none"/><circle cx="70" cy="30" r="5" stroke="#c9a99a" stroke-width="1" fill="none"/></svg>'
-      },
-      {
-        name: 'Crescent Ear Cuff', type: 'earring', price: 20, grad: 'linear-gradient(145deg,#f9ece7,#f2e8df)',
-        svg: '<svg width="80" height="80" viewBox="0 0 80 80" fill="none"><path d="M55 15 A30 30 0 1 0 55 65 A20 20 0 1 1 55 15Z" fill="#e8b4a4" opacity="0.5" stroke="#c9a99a" stroke-width="1.5"/></svg>'
-      },
-      {
-        name: 'Aurora Collar Chain', type: 'necklace', price: 35, grad: 'linear-gradient(145deg,#e8d8cc,#f5d5cb)',
-        svg: '<svg width="100" height="50" viewBox="0 0 100 50" fill="none"><path d="M5 25 Q25 10 50 25 Q75 40 95 25" stroke="#c9a99a" stroke-width="1.5" fill="none"/><circle cx="50" cy="25" r="7" fill="#e8b4a4" opacity="0.8"/><circle cx="25" cy="17" r="3" fill="#e8b4a4" opacity="0.6"/><circle cx="75" cy="33" r="3" fill="#e8b4a4" opacity="0.6"/></svg>'
-      },
-      {
-        name: 'Dewdrop Stud', type: 'earring', price: 20, grad: 'linear-gradient(145deg,#f5d5cb,#e8d8cc)',
-        svg: '<svg width="60" height="80" viewBox="0 0 60 80" fill="none"><path d="M30 10 Q50 35 30 60 Q10 35 30 10Z" fill="#e8b4a4" opacity="0.6" stroke="#c9a99a" stroke-width="1.5"/><circle cx="30" cy="40" r="6" fill="#c9a99a" opacity="0.8"/></svg>'
-      },
-      {
-        name: 'Vine Midi Ring', type: 'ring', price: 22, grad: 'linear-gradient(145deg,#f2e8df,#f9ece7)',
-        svg: '<svg width="80" height="80" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="28" stroke="#c9a99a" stroke-width="1.2" fill="none"/><path d="M15 40 Q25 25 40 28 Q55 31 65 40" stroke="#e8b4a4" stroke-width="1" fill="none"/><circle cx="40" cy="28" r="4" fill="#e8b4a4" opacity="0.8"/></svg>'
-      },
-      {
-        name: 'Blossom Charm Bracelet', type: 'bracelet', price: 30, grad: 'linear-gradient(145deg,#f5d5cb,#f2e8df)',
-        svg: '<svg width="100" height="50" viewBox="0 0 100 50" fill="none"><line x1="5" y1="25" x2="95" y2="25" stroke="#c9a99a" stroke-width="1.2"/><circle cx="25" cy="25" r="8" fill="#e8b4a4" opacity="0.7"/><circle cx="50" cy="25" r="8" fill="#e8b4a4" opacity="0.7"/><circle cx="75" cy="25" r="8" fill="#e8b4a4" opacity="0.7"/><circle cx="25" cy="25" r="3" fill="#c9a99a"/><circle cx="50" cy="25" r="3" fill="#c9a99a"/><circle cx="75" cy="25" r="3" fill="#c9a99a"/></svg>'
-      },
+    // ═══════════════════════════════════════════════════════════
+    // PRODUCTS DATA — 39 products total.
+    // For each product, fill in:
+    //   name: "Your product name"
+    //   type: one of 'bracelet' | 'keychain' | 'earring' | 'necklace' | 'pin' | 'set'
+    //   price: number (e.g. 25)
+    //   shopeeUrl: "https://shopee.com.my/YOUR_PRODUCT_LINK"
+    //   img: "images/your-photo.jpg"  ← set this when ready; leave "" for placeholder
+    // ═══════════════════════════════════════════════════════════
+    const GRADIENTS = [
+      'linear-gradient(145deg,#f5bfc1,#f0d8cc)',
+      'linear-gradient(145deg,#fcd9db,#f5bfc1)',
+      'linear-gradient(145deg,#f0d8cc,#fcd9db)',
+      'linear-gradient(145deg,#f5bfc1,#fce8e9)',
+      'linear-gradient(145deg,#fce8e9,#f5bfc1)',
+      'linear-gradient(145deg,#f0d8cc,#f5bfc1)',
     ];
+    const PLACEHOLDER_SVG = `<div class="product-img-placeholder"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c9a99a" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Product Photo</div>`;
+
+    const products = [
+      // ── BRACELETS (13) ──
+      { name: 'Bracelet 1', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Bracelet 2', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Bracelet 3', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Bracelet 4', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Bracelet 5', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Bracelet 6', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Bracelet 7', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Bracelet 8', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Bracelet 9', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Bracelet 10', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Bracelet 11', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Bracelet 12', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Bracelet 13', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      // ── KEYCHAINS & PHONE CHARMS (14) ──
+      { name: 'Keychain / Phone Charm 1', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Keychain / Phone Charm 2', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Keychain / Phone Charm 3', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Keychain / Phone Charm 4', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Keychain / Phone Charm 5', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Keychain / Phone Charm 6', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Keychain / Phone Charm 7', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Keychain / Phone Charm 8', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Keychain / Phone Charm 9', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Keychain / Phone Charm 10', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Keychain / Phone Charm 11', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Keychain / Phone Charm 12', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Keychain / Phone Charm 13', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Keychain / Phone Charm 14', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      // ── EARRINGS (5) ──
+      { name: 'Earring 1', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Earring 2', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Earring 3', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Earring 4', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Earring 5', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      // ── NECKLACES (2) ──
+      { name: 'Necklace 1', type: 'necklace', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Necklace 2', type: 'necklace', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      // ── PINS (3) ──
+      { name: 'Pin 1', type: 'pin', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Pin 2', type: 'pin', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Pin 3', type: 'pin', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      // ── SETS (2) ──
+      { name: 'Set 1', type: 'set', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+      { name: 'Set 2', type: 'set', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+    ];
+
+    const CATEGORY_LABELS = {
+      bracelet: 'Bracelet', keychain: 'Keychain & Phone Charm',
+      earring: 'Earring', necklace: 'Necklace', pin: 'Pin', set: 'Set'
+    };
 
     function renderProducts(filter) {
       const grid = document.getElementById('productsGrid');
       const filtered = filter === 'all' ? products : products.filter(p => p.type === filter);
-      grid.innerHTML = filtered.map(p => `
-    <div class="product-card">
-      <div class="product-img">
-        <div class="product-img-bg" style="background:${p.grad};">${p.svg}</div>
-        <div class="product-overlay">
-          <button class="shopee-btn" onclick="window.open('https://shopee.com.my','_blank')">Buy on Shopee ✦</button>
-        </div>
-      </div>
-      <div class="product-name">${p.name}</div>
-      <div class="product-meta">
-        <span class="product-type">${p.type.charAt(0).toUpperCase() + p.type.slice(1)}</span>
-        <span class="product-price">RM ${p.price}</span>
-      </div>
-    </div>
-  `).join('');
+      grid.innerHTML = filtered.map((p, i) => {
+        const grad = GRADIENTS[i % GRADIENTS.length];
+        const imgContent = p.img
+          ? `<img src="${p.img}" alt="${p.name}">`
+          : PLACEHOLDER_SVG;
+        const priceDisplay = p.price > 0 ? `RM ${p.price}` : 'RM —';
+        return `
+          <div class="product-card">
+            <div class="product-img">
+              <div class="product-img-bg" style="background:${grad};">${imgContent}</div>
+              <div class="product-overlay">
+                <button class="shopee-btn" onclick="window.open('${p.shopeeUrl}','_blank')">Buy on Shopee</button>
+              </div>
+            </div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-meta">
+              <span class="product-type">${CATEGORY_LABELS[p.type] || p.type}</span>
+              <span class="product-price">${priceDisplay}</span>
+            </div>
+          </div>`;
+      }).join('');
     }
 
     function filterProducts(type, btn) {
