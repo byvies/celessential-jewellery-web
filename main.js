@@ -72,13 +72,13 @@ const products = [
   { name: 'Bracelet 12', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   { name: 'Bracelet 13', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   // ── KEYCHAINS & PHONE CHARMS (14) ──
-  { name: 'y2k Handmade Beaded', type: 'keychain', price: 8.20, shopeeUrl: 'https://shopee.com.my/y2k-handmade-beaded-keychain-phone-charms-Celessential-Jewellery-gantungan-i.957291038.19591319750?extr', img: 'images/y2k-beaded-keychain.webp' },
-  { name: 'y2k Butterfly Beaded', type: 'keychain', price: 7.90, shopeeUrl: 'https://shopee.com.my/y2k-butterfly-beaded-keychain-and-phone-charms-Celessential-Jewellery-i.957291038.21282429735?extraParams=%7B"display_model_id"%3A177783237351%2C"model_selection_logic"%3A3%7D', img: 'images/y2k-butterfly-beaded-keychain.webp' },
-  { name: 'wave to earth Inspired', type: 'keychain', price: 8.99, shopeeUrl: 'https://shopee.com.my/wave-to-earth-inspired-keychain-phone-charm-🌊-Celessential-Jewellery-gantungan-i.957291038.22376194405?extraParams=%7B"display_model_id"%3A204491136349%2C"model_selection_logic"%3A3%7D', img: 'images/wave-to-earth-inspired-keychain.webp' },
-  { name: 'Christmas Gift', type: 'keychain', price: 8.90, shopeeUrl: 'https://shopee.com.my/Christmas-gift-keychain-phone-charms-christmass-tree-stocking-gingerbread-man-gantungan-i.957291038.53853366373?extraParams=%7B"display_model_id"%3A395323451123%2C"model_selection_logic"%3A3%7D', img: 'images/christmas-gift-keychain.webp' },
-  { name: 'Aesthetic Pastel', type: 'keychain', price: 7.90, shopeeUrl: 'https://shopee.com.my/aesthetic-pastel-phone-charm-keychain-Celessential-Jewellery-gantungan-i.957291038.23080602485?extraParams=%7B"display_model_id"%3A207039024860%2C"model_selection_logic"%3A3%7D', img: 'images/aesthetic-pastel-keychain.webp' },
-  { name: 'y2k Handmade Aesthetic', type: 'keychain', price: 8.50, shopeeUrl: 'https://shopee.com.my/handmade-aesthetic-y2k-keychain-phone-charm-gantungan-Celessential-Jewelz-i.957291038.23468565919?extraParams=%7B"display_model_id"%3A196760424929%2C"model_selection_logic"%3A3%7D', img: 'images/y2k-handmade-aesthetic-keychain.webp' },
-  { name: 'Elegant Pearl Heart Beaded', type: 'keychain', price: 7.90, shopeeUrl: 'https://shopee.com.my/elegant-pearl-heart-beaded-keychain-phone-charm-phone-strap-Celessential-Jewellery-gantungan-i.957291038.20784352376?extraParams=%7B"display_model_id"%3A137708603820%2C"model_selection_logic"%3A3%7D', img: 'images/elegant-pearl-heart-beaded-keychain.webp' },
+  { name: 'y2k Handmade Beaded', type: 'keychain', price: 8.20, shopeeUrl: 'https://shopee.com.my/y2k-handmade-beaded-keychain-phone-charms-Celessential-Jewellery-gantungan-i.957291038.19591319750', img: 'images/y2k-beaded-keychain.webp' },
+  { name: 'y2k Butterfly Beaded', type: 'keychain', price: 7.90, shopeeUrl: 'https://shopee.com.my/y2k-butterfly-beaded-keychain-and-phone-charms-Celessential-Jewellery-i.957291038.21282429735', img: 'images/y2k-butterfly-beaded-keychain.webp' },
+  { name: 'wave to earth Inspired', type: 'keychain', price: 8.99, shopeeUrl: 'https://shopee.com.my/wave-to-earth-inspired-keychain-phone-charm-🌊-Celessential-Jewellery-gantungan-i.957291038.22376194405', img: 'images/wave-to-earth-inspired-keychain.webp' },
+  { name: 'Christmas Gift', type: 'keychain', price: 8.90, shopeeUrl: 'https://shopee.com.my/Christmas-gift-keychain-phone-charms-christmass-tree-stocking-gingerbread-man-gantungan-i.957291038.53853366373', img: 'images/christmas-gift-keychain.webp' },
+  { name: 'Aesthetic Pastel', type: 'keychain', price: 7.90, shopeeUrl: 'https://shopee.com.my/aesthetic-pastel-phone-charm-keychain-Celessential-Jewellery-gantungan-i.957291038.23080602485', img: 'images/aesthetic-pastel-keychain.webp' },
+  { name: 'y2k Handmade Aesthetic', type: 'keychain', price: 8.50, shopeeUrl: 'https://shopee.com.my/handmade-aesthetic-y2k-keychain-phone-charm-gantungan-Celessential-Jewelz-i.957291038.23468565919', img: 'images/y2k-handmade-aesthetic-keychain.webp' },
+  { name: 'Elegant Pearl Heart Beaded', type: 'keychain', price: 7.90, shopeeUrl: 'https://shopee.com.my/elegant-pearl-heart-beaded-keychain-phone-charm-phone-strap-Celessential-Jewellery-gantungan-i.957291038.20784352376', img: 'images/elegant-pearl-heart-beaded-keychain.webp' },
   { name: 'Keychain / Phone Charm 8', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   { name: 'Keychain / Phone Charm 9', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   { name: 'Keychain / Phone Charm 10', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
@@ -100,7 +100,7 @@ const products = [
   { name: 'Pin 2', type: 'pin', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   { name: 'Pin 3', type: 'pin', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   // ── SETS (2) ──
-  { name: 'Cute Cherry Set', type: 'set', price: 18, shopeeUrl: 'https://shopee.com.my/cute-cherry-keychain-and-earrings-set-🍒-coquette-phone-charm-phone-strap-Celessential-Jewellery-gantungan-i.957291038.19884520817?extraParams=%7B"display_model_id"%3A232060433216%2C"model_selection_logic"%3A3%7D', img: 'images/cute-cherry-set.webp' },
+  { name: 'Cute Cherry Set', type: 'set', price: 18, shopeeUrl: 'https://shopee.com.my/cute-cherry-keychain-and-earrings-set-🍒-coquette-phone-charm-phone-strap-Celessential-Jewellery-gantungan-i.957291038.19884520817', img: 'images/cute-cherry-set.webp' },
   { name: 'Set 2', type: 'set', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
 ];
 
