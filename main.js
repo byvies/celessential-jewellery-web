@@ -58,9 +58,9 @@ const PLACEHOLDER_SVG = `<div class="product-img-placeholder"><svg width="36" he
 
 const products = [
   // ── BRACELETS (13) ──
-  { name: 'Bracelet 1', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
-  { name: 'Bracelet 2', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
-  { name: 'Bracelet 3', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'y2k Barbie Inspired Beaded', type: 'bracelet', price: 17.90, shopeeUrl: 'https://shopee.com.my/y2k-Barbie-inspired-beaded-bracelet-Celessential-Jewellery-i.957291038.15797874515', img: 'images/y2k-barbie-inspired-beaded-bracelet.webp' },
+  { name: 'y2k Aesthetic Pastel Floral Beaded', type: 'bracelet', price: 11.90, shopeeUrl: 'https://shopee.com.my/aesthetic-pastel-floral-beaded-bracelet-y2k-yellow-pink-green-blue-butterfy-flower-Celessential-Jewellery🦋-i.957291038.19885754979', img: 'images/y2k-aesthetic-pastel-floral-beaded-bracelet.webp' },
+  { name: 'Studio Ghibli Beaded', type: 'bracelet', price: 21.90, shopeeUrl: 'https://shopee.com.my/studio-ghibli-beaded-bracelets-spirited-away-howl’s-moving-castle-totoro-mononoke-Celessential-Jewellery-i.957291038.23756315928', img: 'images/studio-ghibli-beaded-bracelet.webp' },
   { name: 'Bracelet 4', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   { name: 'Bracelet 5', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   { name: 'Bracelet 6', type: 'bracelet', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
@@ -79,29 +79,29 @@ const products = [
   { name: 'Aesthetic Pastel', type: 'keychain', price: 7.90, shopeeUrl: 'https://shopee.com.my/aesthetic-pastel-phone-charm-keychain-Celessential-Jewellery-gantungan-i.957291038.23080602485', img: 'images/aesthetic-pastel-keychain.webp' },
   { name: 'y2k Handmade Aesthetic', type: 'keychain', price: 8.50, shopeeUrl: 'https://shopee.com.my/handmade-aesthetic-y2k-keychain-phone-charm-gantungan-Celessential-Jewelz-i.957291038.23468565919', img: 'images/y2k-handmade-aesthetic-keychain.webp' },
   { name: 'Elegant Pearl Heart Beaded', type: 'keychain', price: 7.90, shopeeUrl: 'https://shopee.com.my/elegant-pearl-heart-beaded-keychain-phone-charm-phone-strap-Celessential-Jewellery-gantungan-i.957291038.20784352376', img: 'images/elegant-pearl-heart-beaded-keychain.webp' },
-  { name: 'Keychain / Phone Charm 8', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
-  { name: 'Keychain / Phone Charm 9', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
-  { name: 'Keychain / Phone Charm 10', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
-  { name: 'Keychain / Phone Charm 11', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
-  { name: 'Keychain / Phone Charm 12', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Coquette Bow Aesthetic Beaded', type: 'keychain', price: 10.90, shopeeUrl: 'https://shopee.com.my/Coquette-bow-aesthetic-beaded-keychain-phone-charm-Celessential-Jewellery-gantungan-i.957291038.28825951386', img: 'images/coquette-bow-aesthetic-beaded-keychain.webp' },
+  { name: 'Winter Wonderland Snowflake Beaded', type: 'keychain', price: 9.50, shopeeUrl: 'https://shopee.com.my/winter-wonderland-snowflake-beaded-keychain-phone-charm-❄%EF%B8%8F-christmas-star-gantungan-Celessential-Jewellery-i.957291038.20685720046', img: 'images/winter-wonderland-snowflake-beaded-keychain.webp' },
+  { name: 'Matching Sanrio Hello Kitty Friendship', type: 'keychain', price: 8.90, shopeeUrl: 'https://shopee.com.my/matching-sanrio-hello-kitty-friendship-keychains-phone-charms-Celessential-Jewellery-gantungan-i.957291038.22652641574', img: 'images/matching-sanrio-hello-kitty-friendship-keychain.webp' },
+  { name: 'Floral-Themed Butterfly Aesthetic', type: 'keychain', price: 15.90, shopeeUrl: 'https://shopee.com.my/floral-themed-butterfly-aesthetic-phone-charm-Celessential-Jewellery-i.957291038.21992214639', img: 'images/floral-themed-butterfly-aesthetic-phone-charm.webp' },
+  { name: 'Aesthetic Beaded', type: 'keychain', price: 11.90, shopeeUrl: 'https://shopee.com.my/aesthetic-beaded-phone-charms-Celessential-Jewellery-i.957291038.23726268302', img: 'images/aesthetic-beaded-phone-charm.webp' },
   { name: 'Keychain / Phone Charm 13', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   { name: 'Keychain / Phone Charm 14', type: 'keychain', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   // ── EARRINGS (5) ──
-  { name: 'Earring 1', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Elegant Beaded Waterdrop', type: 'earring', price: 9.90, shopeeUrl: 'https://shopee.com.my/elegant-beaded-waterdrop-earrings-Celessential-Jewellery-i.957291038.21292357261', img: 'images/elegant-beaded-waterdrop-earrings.webp' },
   { name: 'Earring 2', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   { name: 'Earring 3', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   { name: 'Earring 4', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   { name: 'Earring 5', type: 'earring', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   // ── NECKLACES (2) ──
-  { name: 'Necklace 1', type: 'necklace', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Elegant Heart Pearl', type: 'necklace', price: 25.90, shopeeUrl: 'https://shopee.com.my/elegant-heart-pearl-necklace-Celessential-Jewellery-rantai-i.957291038.23152806902', img: 'images/elegant-heart-pearl-necklace.webp' },
   { name: 'Necklace 2', type: 'necklace', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   // ── PINS (3) ──
-  { name: 'Pin 1', type: 'pin', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'wave to earth Inspired', type: 'pin', price: 18.90, shopeeUrl: 'https://shopee.com.my/wave-to-earth-inspired-bag-pin-🌊-Celessential-Jewellery-pin-beg-i.957291038.23176200076', img: 'images/wave-to-earth-inspired-bag-pin.webp' },
   { name: 'Pin 2', type: 'pin', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   { name: 'Pin 3', type: 'pin', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
   // ── SETS (2) ──
   { name: 'Cute Cherry Set', type: 'set', price: 18, shopeeUrl: 'https://shopee.com.my/cute-cherry-keychain-and-earrings-set-🍒-coquette-phone-charm-phone-strap-Celessential-Jewellery-gantungan-i.957291038.19884520817', img: 'images/cute-cherry-set.webp' },
-  { name: 'Set 2', type: 'set', price: 0, shopeeUrl: 'https://shopee.com.my', img: '' },
+  { name: 'Strawberry Beaded Set', type: 'set', price: 34.90, shopeeUrl: 'https://shopee.com.my/strawberry-beaded-necklace-and-earrings🍓-Celessential-Jewellery-rantai-aesthetic-coquette-i.957291038.25941315136', img: 'images/strawberry-beaded-set.webp' },
 ];
 
 const CATEGORY_LABELS = {
