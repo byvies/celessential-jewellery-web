@@ -449,6 +449,7 @@ nav ul a.nav-active {
 .product-name {
   font-family: 'Cormorant Garamond', serif;
   font-size: 1rem;
+  font-weight: 500;
   color: var(--espresso);
   margin-bottom: 0.3rem;
 }
@@ -469,6 +470,7 @@ nav ul a.nav-active {
 .product-price {
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.1rem;
+  font-weight: 600;
   color: var(--espresso);
 }
 
