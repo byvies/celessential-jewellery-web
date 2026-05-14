@@ -118,7 +118,7 @@ function renderProducts(filter) {
     const imgContent = p.img
       ? `<img src="${p.img}" alt="${p.name}">`
       : PLACEHOLDER_SVG;
-    const priceDisplay = p.price > 0 ? `RM ${p.price}` : 'RM —';
+    const priceDisplay = p.price > 0 ? `RM ${p.price.toFixed(2)}` : 'RM —';
     return `
       <div class="product-card">
         <div class="product-img">
