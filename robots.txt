@@ -1,0 +1,8 @@
+# robots.txt for Celessential Jewellery
+# Allow all search engine crawlers
+
+User-agent: *
+Allow: /
+
+# Point crawlers to the sitemap
+Sitemap: https://celessential-jewellery-web.vercel.app/sitemap.xml
