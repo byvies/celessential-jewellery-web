@@ -1549,3 +1549,58 @@ footer p {
     display: none;
   }
 }
+
+/* ── FLOATING FEEDBACK BUTTON ── */
+.feedback-fab {
+  position: fixed;
+  bottom: 1.8rem;
+  right: 1.8rem;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--espresso);
+  color: var(--cream);
+  text-decoration: none;
+  padding: 0.65rem 1.2rem;
+  border-radius: 100px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 400;
+  box-shadow: 0 6px 24px rgba(107, 69, 53, 0.32);
+  transition: background 0.3s, transform 0.25s, box-shadow 0.3s, padding 0.3s;
+  white-space: nowrap;
+  animation: fab-pulse 3s ease-in-out infinite;
+}
+
+.feedback-fab svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  flex-shrink: 0;
+}
+
+.feedback-fab:hover {
+  background: var(--latte);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(107, 69, 53, 0.38);
+  animation: none;
+}
+
+@keyframes fab-pulse {
+  0%, 100% { box-shadow: 0 6px 24px rgba(107, 69, 53, 0.32); }
+  50%       { box-shadow: 0 6px 32px rgba(107, 69, 53, 0.52); }
+}
+
+@media (max-width: 480px) {
+  .feedback-fab {
+    bottom: 1.2rem;
+    right: 1.2rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.68rem;
+  }
+}
