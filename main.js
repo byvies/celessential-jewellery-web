@@ -20,32 +20,6 @@ function closeDrawer() {
   document.body.style.overflow = '';
 }
 
-// ═══════════════════════════════════════════════════════════
-// HOW TO EDIT PRODUCTS (main.js is the only file you need for all 39 products)
-//
-// Each product in the array below has 5 fields to fill in:
-//
-//   name:      The product name shown on the card.
-//              Example: 'Pearl Bow Bracelet'
-//
-//   type:      The category — must be exactly one of:
-//              'bracelet' | 'keychain' | 'earring' | 'necklace' | 'pin' | 'set'
-//
-//   price:     A number. Set to 0 to show 'RM —' until you're ready.
-//              Example: 25  (displays as "RM 25")
-//
-//   shopeeUrl: The full URL to YOUR specific Shopee product listing.
-//              Example: 'https://shopee.com.my/product/123456/987654'
-//              ⚠️  Do NOT include a single quote ' inside the URL or it will break.
-//              ⚠️  Always copy the URL directly from your Shopee seller dashboard.
-//
-//   img:       Path to the product image file.
-//              Example: 'images/bracelet-pearl.jpg'
-//              → Create an "images" folder next to index.html and put your photos there.
-//              → Recommended: square or 3:4 ratio, JPG or WebP format.
-//              → Leave as '' (empty string) to show the placeholder until you have a photo.
-//
-// ═══════════════════════════════════════════════════════════
 const GRADIENTS = [
   'linear-gradient(145deg,#f5bfc1,#f0d8cc)',
   'linear-gradient(145deg,#fcd9db,#f5bfc1)',
@@ -150,5 +124,5 @@ function toggleFaq(el) {
   if (!wasOpen) item.classList.add('open');
 }
 
-// Init products grid if on products page
+
 renderProducts('all');
