@@ -20,6 +20,11 @@ function closeDrawer() {
   document.body.style.overflow = '';
 }
 
+// Flip card toggle
+function toggleFlip(card) {
+  card.classList.toggle('flipped');
+}
+
 const GRADIENTS = [
   'linear-gradient(145deg,#f5bfc1,#f0d8cc)',
   'linear-gradient(145deg,#fcd9db,#f5bfc1)',
@@ -94,17 +99,43 @@ function renderProducts(filter) {
       : PLACEHOLDER_SVG;
     const priceDisplay = p.price > 0 ? `RM ${p.price.toFixed(2)}` : 'RM —';
     return `
-      <div class="product-card">
-        <div class="product-img">
-          <div class="product-img-bg" style="background:${grad};">${imgContent}</div>
-          <div class="product-overlay">
-            <button class="shopee-btn" onclick="window.open('${p.shopeeUrl}','_blank')">Buy on Shopee</button>
+      <div class="product-card" onclick="toggleFlip(this)">
+        <div class="product-card-inner">
+          <div class="product-card-front">
+            <div class="flip-hint">↻ Tap</div>
+            <div class="product-img">
+              <div class="product-img-bg" style="background:${grad};">${imgContent}</div>
+              <div class="product-overlay">
+                <button class="shopee-btn" onclick="event.stopPropagation();window.open('${p.shopeeUrl}','_blank')">Buy on Shopee</button>
+              </div>
+            </div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-meta">
+              <span class="product-type">${CATEGORY_LABELS[p.type] || p.type}</span>
+              <span class="product-price">${priceDisplay}</span>
+            </div>
           </div>
-        </div>
-        <div class="product-name">${p.name}</div>
-        <div class="product-meta">
-          <span class="product-type">${CATEGORY_LABELS[p.type] || p.type}</span>
-          <span class="product-price">${priceDisplay}</span>
+          <div class="product-card-back">
+            <div class="card-back-title">${p.name}</div>
+            <div class="card-back-divider"></div>
+            <div class="card-back-info">
+              <div class="card-back-row">
+                <div class="card-back-row-icon">✦</div>
+                <div class="card-back-row-text">
+                  <div class="card-back-row-label">Variations</div>
+                  <div class="card-back-row-value">TBC</div>
+                </div>
+              </div>
+              <div class="card-back-row">
+                <div class="card-back-row-icon">⊡</div>
+                <div class="card-back-row-text">
+                  <div class="card-back-row-label">Sizing Chart</div>
+                  <div class="card-back-row-value">TBC</div>
+                </div>
+              </div>
+            </div>
+            <button class="card-back-shopee" onclick="event.stopPropagation();window.open('${p.shopeeUrl}','_blank')">Buy on Shopee</button>
+          </div>
         </div>
       </div>`;
   }).join('');
@@ -126,3 +157,33 @@ function toggleFaq(el) {
 
 
 renderProducts('all');
+
+// ── FAB: lift above footer when footer is visible ──
+(function () {
+  const GAP = 12; // px breathing room between FAB and footer top
+
+  function adjustFab() {
+    const fab = document.getElementById('feedbackFab');
+    const footer = document.querySelector('footer');
+    if (!fab || !footer) return;
+
+    const footerRect = footer.getBoundingClientRect();
+    const viewportH = window.innerHeight;
+
+    // How many px of the footer are currently visible in the viewport
+    const footerVisible = Math.max(0, viewportH - footerRect.top);
+
+    if (footerVisible > 0) {
+      // Lift the FAB so its bottom edge clears the top of the visible footer
+      fab.style.bottom = (footerVisible + GAP) + 'px';
+    } else {
+      // Footer not visible — restore to CSS default
+      fab.style.bottom = '';
+    }
+  }
+
+  window.addEventListener('scroll', adjustFab, { passive: true });
+  window.addEventListener('resize', adjustFab, { passive: true });
+  // Run once on load in case page starts scrolled
+  adjustFab();
+})();
